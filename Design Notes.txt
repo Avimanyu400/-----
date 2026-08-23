@@ -1,0 +1,27 @@
+𝗙𝗿𝗼𝗺 𝗠𝗮𝗰𝗵𝗶𝗻𝗲 𝗟𝗲𝗮𝗿𝗻𝗶𝗻𝗴 𝗠𝗼𝗱𝗲𝗹 𝘁𝗼 𝗣𝗿𝗼𝗱𝘂𝗰𝘁𝗶𝗼𝗻 𝗦𝘆𝘀𝘁𝗲𝗺: 𝗕𝘂𝗶𝗹𝗱𝗶𝗻𝗴 𝗮𝗻 𝗘𝗻𝗱-𝘁𝗼-𝗘𝗻𝗱 𝗠𝗟𝗢𝗽𝘀 𝗣𝗹𝗮𝘁𝗳𝗼𝗿𝗺
+
+Many ML projects never make it beyond a Jupyter Notebook. While building an accurate model is critical, the real challenge is making it reproducible, deployable, and maintainable in production.
+
+To explore this more, I recently built a complete MLOps platform around a Heart Disease Risk Prediction use case. The goal wasn't just to train a classifier, but to solve the engineering problems of operationalizing ML.
+
+Here is how I addressed the core architecture:
+
+𝗥𝗲𝗽𝗿𝗼𝗱𝘂𝗰𝗶𝗯𝗶𝗹𝗶𝘁𝘆 & 𝗘𝘅𝗽𝗲𝗿𝗶𝗺𝗲𝗻𝘁𝗮𝘁𝗶𝗼𝗻: Automated data preprocessing and tracked algorithms, parameters, and model versions using Prefect and MLflow to make model selection entirely transparent.
+
+𝗣𝗿𝗼𝗱𝘂𝗰𝘁𝗶𝗼𝗻 𝗔𝗣𝗜: Packaged the model behind a FastAPI service. Standardized the inference pipeline to ensure that training and live predictions use the exact same preprocessing logic.
+
+𝗖𝗜/𝗖𝗗 𝗔𝘂𝘁𝗼𝗺𝗮𝘁𝗶𝗼𝗻: Configured GitHub Actions so every code push automatically triggers quality checks, unit tests, model training, Docker image builds, and Kubernetes deployment. No manual deployment steps.
+
+𝗖𝗹𝗼𝘂𝗱-𝗡𝗮𝘁𝗶𝘃𝗲 𝗦𝗰𝗮𝗹𝗮𝗯𝗶𝗹𝗶𝘁𝘆: Deployed the application on a Kubernetes cluster with NGINX Ingress-based routing, ensuring the system is horizontally scalable and production-ready.
+
+𝗨𝗻𝗶𝗳𝗶𝗲𝗱 𝗠𝗼𝗻𝗶𝘁𝗼𝗿𝗶𝗻𝗴: Built a custom Streamlit Control Center to monitor the system pre & post-deployment. It tracks continuous feature drift (via Wasserstein distance), API telemetry (latency percentiles, error rates), and model prediction stability in real-time.
+
+𝗞𝗲𝘆 𝗧𝗮𝗸𝗲𝗮𝘄𝗮𝘆: Traditional software engineering ends at deployment. Machine Learning Engineering begins at deployment. Continuous experimentation, automated delivery, and data drift monitoring are just as important as the model's baseline accuracy.
+
+Building this reinforced that MLOps isn't just about serving models, it's about building scalable AI systems that evolve with confidence.
+
+𝗦𝘁𝗮𝗰𝗸: Python, Scikit-learn, FastAPI, Prefect Server, MLflow, GitHub Actions, Docker, Kubernetes, NGINX, Streamlit, Pytest.
+
+Check out the full code and architecture here: https://lnkd.in/gEGx7txx
+
+#MLOps #MachineLearning #DevOps #Kubernetes #MLflow #FastAPI #Python #SoftwareEngineering #BITSPilani
